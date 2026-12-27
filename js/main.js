@@ -92,7 +92,7 @@
       return;
     }
     if (mode === 'over') {
-      if (frame - overAt > 40 && (a === 'start' || a === 'rotate' || a === 'drop')) { mode = 'title'; Music.level(startLevel); }
+      if (frame - overAt > 40 && (a === 'start' || a === 'rotate' || a === 'drop')) { mode = 'title'; Music.level(startLevel); refresh(); }
       return;
     }
     if (a === 'start') return togglePause();
@@ -309,6 +309,16 @@
   resize();
   Music.level(0);
   requestAnimationFrame(loop);
-  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+  // Có bản mới thì tự tải lại, nhưng không cắt ngang ván đang chơi: chờ về màn hình đầu.
+  let stale = false;
+  function refresh() { if (stale && mode === 'title') { stale = false; location.reload(); } }
+  if ('serviceWorker' in navigator && isSecureContext) {
+    const sw = navigator.serviceWorker, had = !!sw.controller;
+    sw.addEventListener('controllerchange', () => { stale = had; refresh(); });
+    sw.register('sw.js', { updateViaCache: 'none' }).then((r) => {
+      // iPhone thường mở lại app mà không tải lại trang, nên hỏi bản mới mỗi khi quay lại
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
+    }).catch(() => {});
+  }
   window.MJ = { get game() { return game; }, get mode() { return mode; } }; // tiện gỡ lỗi
 })();
