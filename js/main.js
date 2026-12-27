@@ -160,6 +160,16 @@
   canvas.addEventListener('pointerdown', () => { if (mode !== 'play') press('start'); });
   // iOS chỉ cho mở tiếng khi nhấc tay ra khỏi màn hình, không phải lúc chạm xuống.
   for (const n of ['pointerup', 'touchend', 'click']) addEventListener(n, () => Music.unlock());
+  // iOS: chạm nhanh hai lần hoặc chụm hai ngón sẽ phóng to trang. Chặn trên toàn thân máy,
+  // rồi tự bấm hộ các nút dùng sự kiện click (vì preventDefault cũng huỷ click).
+  const body = document.querySelector('main');
+  body.addEventListener('touchend', (e) => {
+    if (!touch || !e.cancelable) return;
+    e.preventDefault();
+    const b = e.target.closest('#source, #shell'), t = e.changedTouches[0];
+    if (b && b.contains(document.elementFromPoint(t.clientX, t.clientY))) b.click();
+  }, { passive: false });
+  for (const n of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, (e) => { if (touch) e.preventDefault(); }, { passive: false });
   addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
   // Kiểu vỏ máy trên điện thoại
   const SHELLS = [['tim', 'tím'], ['xanh', 'xanh'], ['khoi', 'khói'], ['trong', 'trong'], ['xam', 'xám']];

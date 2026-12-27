@@ -3,7 +3,7 @@
 body { background: #000; color: #f4e6ff; font: 13px/1.4 Menlo, monospace; }
 main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 4px; }
 #stage { width: var(--w); }
-#screen { display: block; width: 100%; height: auto; image-rendering: pixelated; touch-action: manipulation; }
+#screen { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .bar { width: max(var(--w), min(700px, 100vw - 24px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 #track-title { flex: 1; min-width: 160px; color: #ffb3e4; }
 label { display: flex; align-items: center; gap: 8px; }
@@ -92,3 +92,7 @@ button:active { background: #a01868; }
 .touch.clear .acts span, .touch.clear .bar button { text-shadow: 0 0 3px var(--glow), 0 0 3px var(--glow), 0 0 5px var(--glow); }
 .touch.clear .bar button::before, .touch.clear .bar button:active::before { box-shadow: 0 2px 0 #2c2b31, 0 0 0 3px rgba(255,255,255,.25); }
 .touch.clear .grille { background: repeating-linear-gradient(90deg, rgba(0,0,0,.6) 0 4px, rgba(255,255,255,.5) 4px 5px, transparent 5px 10px); }
+
+/* không cho chạm hai lần để phóng to; khi có video thì vẫn cuộn dọc được */
+.touch main, .touch main * { touch-action: none; }
+.touch.video-on main, .touch.video-on #stage, .touch.video-on #screen { touch-action: pan-y; }
