@@ -1,0 +1,4 @@
+.DS_Store
+# ảnh gốc và nhạc riêng chỉ để trên máy, không đưa lên mạng
+tools/
+music/
