@@ -1,6 +1,6 @@
 // Mỗi lần phát hành: tăng số ở CACHE, ?v= trong index.html và chữ V trong style.css.
 // Có mạng thì lấy bản mới nhất, mất mạng thì chạy bản đã lưu.
-const CACHE = 'magic-jewelry-v5';
+const CACHE = 'magic-jewelry-v6';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'js/core.js', 'js/songs.js', 'js/art.js', 'js/music.js', 'js/main.js',
   'assets/backgrounds.png', 'assets/bo-mach.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-180.png'];
 self.addEventListener('install', (e) => {

@@ -24,6 +24,7 @@
     const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
     o.type = type;
     o.frequency.setValueAtTime(freq, t);
+    vol = Math.max(0.0005, vol * Music.volume / 60);
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0005, t + len);
     o.connect(g).connect(ac.destination);
@@ -42,11 +43,11 @@
     o.connect(g).connect(ac.destination);
     o.start(t); o.stop(end + 0.01);
   }
-  const seq = (notes, step, len) => notes.forEach((n, i) => beep(n, len, i * step));
+  const seq = (notes, step, len) => notes.forEach((n, i) => beep(n, len, i * step, 'square', 0.16));
   function onEvent(e) {
     const th = game.level;
     switch (e.type) {
-      case 'move': beep(220, 0.04); break;
+      case 'move': blip([330, 294], 0.018, 0.12); break;
       case 'rotate': blip([784, 1175, 1568], 0.028, 0.2); break;   // ngọc đổi chỗ
       case 'land': beep(90, 0.1, 0, 'triangle', 0.18); break;
       case 'match': {
