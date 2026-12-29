@@ -29,12 +29,25 @@
     o.connect(g).connect(ac.destination);
     o.start(t); o.stop(t + len);
   }
+  // Tiếng nhảy cao độ theo nấc như kênh xung của NES: một nốt liền, đổi tần số tức thì.
+  function blip(freqs, step, vol) {
+    if (!ac || !sfxOn) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), end = t + freqs.length * step;
+    o.type = 'square';
+    freqs.forEach((f, i) => o.frequency.setValueAtTime(f, t + i * step));
+    vol *= Music.volume / 60;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.setValueAtTime(vol * 0.6, end - step);
+    g.gain.setValueAtTime(0, end);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(end + 0.01);
+  }
   const seq = (notes, step, len) => notes.forEach((n, i) => beep(n, len, i * step));
   function onEvent(e) {
     const th = game.level;
     switch (e.type) {
       case 'move': beep(220, 0.04); break;
-      case 'rotate': beep(520, 0.05); break;
+      case 'rotate': blip([784, 1175, 1568], 0.028, 0.2); break;   // ngọc đổi chỗ
       case 'land': beep(90, 0.1, 0, 'triangle', 0.18); break;
       case 'match': {
         const k = Math.pow(2, Math.min(e.chain - 1, 6) * 2 / 12);

@@ -181,6 +181,7 @@
       [out, noise, bus, waves] = keep;
       return c.startRendering();
     },
+    get volume() { return volume; },
     get state() { return { source, index, playing, synth: !!timer, file: files[index] || null, yt: ready ? player.getPlayerState() : null }; },
   };
   $('source').addEventListener('click', () => { Music.toggleSource(); $('source').blur(); });
